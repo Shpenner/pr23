@@ -1,12 +1,88 @@
-﻿<Window x:Class="pr23.MainWindow"
+<Window x:Class="pr23.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:pr23"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="Заказ подарков" Height="550" Width="1100" MinHeight="480" MinWidth="850">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Заказы подарков" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Данные заказа" Margin="0,6,8,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <Label Content="ФИО заказчика"/>
+                        <TextBox x:Name="tbName" Height="25" MaxLength="150"/>
+                        <Label Content="Текст сообщения" Margin="0,5,0,0"/>
+                        <TextBox x:Name="tbMessage" Height="65" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                        <Label Content="Адрес доставки" Margin="0,5,0,0"/>
+                        <TextBox x:Name="tbAddress" Height="40" MaxLength="255" TextWrapping="Wrap"/>
+                        <Label Content="Дата и время отправки письма" Margin="0,5,0,0"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+                            <DatePicker x:Name="dpDate" Margin="0,0,6,0"/>
+                            <TextBox Grid.Column="1" x:Name="tbTime" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" MaxLength="5"/>
+                        </Grid>
+                        <Label Content="Почта для связи" Margin="0,5,0,0"/>
+                        <TextBox x:Name="tbEmail" Height="25" MaxLength="254"/>
+                        <UniformGrid Columns="2" Margin="0,12,0,0">
+                            <Button Content="Добавить" Height="30" Margin="0,0,3,3" Click="Add_Click"/>
+                            <Button Content="Изменить" Height="30" Margin="3,0,0,3" Click="Edit_Click"/>
+                            <Button Content="Удалить" Height="30" Margin="0,3,3,0" Click="Delete_Click"/>
+                            <Button Content="Очистить" Height="30" Margin="3,3,0,0" Click="Clear_Click"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </GroupBox>
+            <GroupBox Grid.Column="1" Header="Список заказов" Margin="8,6,0,0">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="36"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="24"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                        <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="sortBox" Width="190" SelectionChanged="Sort_SelectionChanged">
+                            <ComboBoxItem Content="По номеру"/>
+                            <ComboBoxItem Content="По ФИО (А–Я)"/>
+                            <ComboBoxItem Content="По дате (сначала ранние)"/>
+                            <ComboBoxItem Content="По дате (сначала поздние)"/>
+                            <ComboBoxItem Content="По адресу"/>
+                            <ComboBoxItem Content="По почте"/>
+                        </ComboBox>
+                        <CheckBox x:Name="groupByDate" Content="Группировать по дате" VerticalAlignment="Center" Margin="15,0,0,0" Checked="Group_Changed" Unchecked="Group_Changed"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" x:Name="ordersGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="Orders_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="42"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding CustomerName}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Сообщение" Binding="{Binding Message}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Адрес доставки" Binding="{Binding DeliveryAddress}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding SendAt, StringFormat=dd.MM.yyyy HH:mm}" Width="135"/>
+                            <DataGridTextColumn Header="Почта" Binding="{Binding Email}" Width="*"/>
+                        </DataGrid.Columns>
+                        <DataGrid.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name, StringFormat=dd.MM.yyyy}" FontWeight="Bold" Margin="5"/>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </DataGrid.GroupStyle>
+                    </DataGrid>
+                    <TextBlock Grid.Row="2" x:Name="countText" Text="Всего заказов: 0" VerticalAlignment="Bottom"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
     </Grid>
 </Window>
