@@ -104,6 +104,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Model\GiftOrder.cs"/>
+    <Compile Include="Classes\DBConnection.cs"/>
+    <Compile Include="Classes\OrderContext.cs"/>
+    <Content Include="Database.accdb"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
